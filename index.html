@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HealthPredict AI</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif}
+
+:root{
+--bg:#eef9ff;
+--card:#ffffff;
+--primary:#0ea5e9;
+--secondary:#10b981;
+--text:#1e293b;
+}
+
+body.dark{
+--bg:#0f172a;
+--card:#1e293b;
+--text:#f1f5f9;
+}
+
+body{background:var(--bg);color:var(--text);transition:0.4s}
+section{padding:80px 20px;text-align:center}
+.container{max-width:1100px;margin:auto}
+
+/* NAV */
+nav{
+position:fixed;top:0;width:100%;
+background:var(--card);
+display:flex;justify-content:space-between;align-items:center;
+padding:15px 30px;
+box-shadow:0 2px 10px rgba(0,0,0,0.1);
+z-index:1000;
+}
+nav a{margin:0 10px;text-decoration:none;color:var(--text)}
+
+/* HERO */
+.hero{
+height:100vh;
+display:flex;flex-direction:column;justify-content:center;align-items:center;
+text-align:center;
+background:linear-gradient(rgba(0,0,0,0.6),rgba(0,0,0,0.6)),
+url('https://images.unsplash.com/photo-1576091160550-2173dba999ef');
+background-size:cover;background-position:center;
+color:#fff;
+}
+
+/* BUTTON */
+.btn{
+padding:10px 20px;border:none;border-radius:20px;
+background:var(--primary);color:#fff;cursor:pointer;margin:10px;
+}
+
+/* GRID */
+.grid{display:flex;flex-wrap:wrap;justify-content:center;gap:20px}
+
+/* CARD */
+.card{
+background:var(--card);padding:20px;border-radius:15px;
+width:260px;box-shadow:0 5px 15px rgba(0,0,0,0.1);
+}
+
+/* FORM */
+.form-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+gap:15px;margin-top:20px;
+}
+input,select{
+padding:10px;border-radius:10px;border:1px solid #ccc;
+}
+
+/* RESULT */
+#result{margin-top:20px;font-size:20px;font-weight:bold}
+
+/* CIRCLE */
+.circle{
+width:160px;height:160px;border-radius:50%;
+border:10px solid #ddd;
+display:flex;align-items:center;justify-content:center;
+font-size:24px;margin:20px auto;
+transition:0.5s;
+}
+
+/* MODAL */
+.modal{
+position:fixed;top:0;left:0;width:100%;height:100%;
+background:rgba(0,0,0,0.6);
+display:none;justify-content:center;align-items:center;
+z-index:2000;
+}
+.modal-content{
+background:var(--card);
+padding:20px;border-radius:10px;width:300px;text-align:center;
+}
+
+/* FOOTER */
+footer{
+background:var(--secondary);
+color:#fff;text-align:center;padding:20px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAV -->
+<nav>
+<div><b>HealthPredict AI</b></div>
+<div>
+<a href="#dashboard">Dashboard</a>
+<a href="#features">Features</a>
+<a href="#about">About</a>
+<a href="#contact">Contact</a>
+<button class="btn" onclick="openLogin()">Login</button>
+<button class="btn" onclick="openRegister()">Register</button>
+<button onclick="toggleDark()">🌙</button>
+</div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+<h1>HealthPredict AI</h1>
+<p>AI-powered healthcare prediction system</p>
+<button class="btn" onclick="scrollToSection('dashboard')">Get Started</button>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+<div class="container">
+<h2>About</h2>
+<p>
+HealthPredict AI helps you analyze your health using AI-based logic. 
+It evaluates your body metrics, habits, and medical data to predict risks.
+</p>
+</div>
+</section>
+
+<!-- DASHBOARD -->
+<section id="dashboard">
+<div class="container">
+
+<h2>Advanced Health Dashboard</h2>
+
+<p>Enter your details for AI-based health analysis</p>
+
+<div class="form-grid">
+<input id="age" placeholder="Age">
+<input id="height" placeholder="Height (m)">
+<input id="weight" placeholder="Weight (kg)">
+<input id="bp" placeholder="Blood Pressure">
+<input id="sugar" placeholder="Sugar Level">
+<input id="cholesterol" placeholder="Cholesterol">
+
+<select id="exercise">
+<option>Exercise Level</option>
+<option>Low</option>
+<option>Moderate</option>
+<option>High</option>
+</select>
+
+<select id="diet">
+<option>Diet Type</option>
+<option>Healthy</option>
+<option>Average</option>
+<option>Unhealthy</option>
+</select>
+
+<select id="smoking">
+<option>Smoking</option>
+<option>No</option>
+<option>Occasional</option>
+<option>Regular</option>
+</select>
+
+<select id="alcohol">
+<option>Alcohol</option>
+<option>No</option>
+<option>Occasional</option>
+<option>Frequent</option>
+</select>
+
+<select id="sleep">
+<option>Sleep</option>
+<option>Less than 5 hrs</option>
+<option>5-7 hrs</option>
+<option>7-9 hrs</option>
+</select>
+</div>
+
+<button class="btn" onclick="predict()">Predict Health Risk</button>
+
+<h3 id="result"></h3>
+<p id="suggestion"></p>
+
+<div class="circle" id="circle">0%</div>
+
+</div>
+</section>
+
+<!-- DOCTORS -->
+<section id="doctors">
+<div class="container">
+<h2>Our Doctors</h2>
+
+<div class="grid">
+<div class="card">
+<h3>Dr. Arun</h3>
+<p>Cardiologist</p>
+<button class="btn" onclick="bookDoctor()">Book Appointment</button>
+</div>
+
+<div class="card">
+<h3>Dr. Meera</h3>
+<p>General Physician</p>
+<button class="btn" onclick="bookDoctor()">Book Appointment</button>
+</div>
+</div>
+
+</div>
+</section>
+
+<!-- FEATURES -->
+<section id="features">
+<div class="container">
+<h2>Features</h2>
+
+<div class="grid">
+<div class="card" onclick="openModal('AI Prediction','Analyzes your health data')">AI Prediction</div>
+<div class="card" onclick="openModal('Reports','Detailed reports')">Reports</div>
+<div class="card" onclick="openModal('Doctors','Consult experts')">Doctors</div>
+<div class="card" onclick="openModal('Real-time','Instant results')">Real-time</div>
+</div>
+
+</div>
+</section>
+
+<!-- GRAPH -->
+<section>
+<div class="container">
+<h2>Health Chart</h2>
+<canvas id="chart"></canvas>
+</div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+<div class="container">
+<h2>Contact</h2>
+<input placeholder="Name">
+<input placeholder="Email">
+<br>
+<button class="btn" onclick="alert('Message sent!')">Send</button>
+</div>
+</section>
+
+<!-- LOGIN MODAL -->
+<div class="modal" id="loginModal">
+<div class="modal-content">
+<h3>Login</h3>
+<input id="loginEmail" placeholder="Email">
+<input id="loginPass" type="password" placeholder="Password">
+<br>
+<button class="btn" onclick="login()">Login</button>
+</div>
+</div>
+
+<!-- REGISTER MODAL -->
+<div class="modal" id="registerModal">
+<div class="modal-content">
+<h3>Register</h3>
+<input id="regEmail" placeholder="Email">
+<input id="regPass" type="password" placeholder="Password">
+<br>
+<button class="btn" onclick="register()">Register</button>
+</div>
+</div>
+
+<!-- FEATURE MODAL -->
+<div class="modal" id="modal">
+<div class="modal-content">
+<span onclick="closeModal()" style="cursor:pointer">X</span>
+<h3 id="modalTitle"></h3>
+<p id="modalDesc"></p>
+</div>
+</div>
+
+<footer>© HealthPredict AI</footer>
+
+<script>
+
+/* SCROLL */
+function scrollToSection(id){
+document.getElementById(id).scrollIntoView({behavior:'smooth'});
+}
+
+/* DARK */
+function toggleDark(){
+document.body.classList.toggle('dark');
+}
+
+/* CHART */
+let chart=new Chart(document.getElementById('chart'),{
+type:'bar',
+data:{labels:['Risk'],datasets:[{data:[50]}]}
+});
+
+/* AI LOGIC + CIRCLE */
+function predict(){
+let h=parseFloat(height.value);
+let w=parseFloat(weight.value);
+let sugarVal=parseFloat(sugar.value);
+
+if(!h||!w){alert("Enter valid data");return;}
+
+let bmi=w/(h*h);
+let riskScore=20;
+
+if(bmi>25) riskScore+=20;
+if(bmi>30) riskScore+=20;
+if(sugarVal>140) riskScore+=15;
+if(exercise.value==="Low") riskScore+=10;
+if(diet.value==="Unhealthy") riskScore+=10;
+if(smoking.value==="Regular") riskScore+=15;
+if(alcohol.value==="Frequent") riskScore+=10;
+if(sleep.value==="Less than 5 hrs") riskScore+=10;
+
+let risk="Low";
+if(riskScore>50) risk="Medium";
+if(riskScore>75) risk="High";
+
+result.innerHTML=`BMI: ${bmi.toFixed(2)} | Risk: ${riskScore}% (${risk})`;
+
+let msg="Healthy 👍";
+if(risk==="Medium") msg="Improve lifestyle ⚠";
+if(risk==="High") msg="Consult doctor 🚨";
+
+suggestion.innerText=msg;
+
+/* CIRCLE ANIMATION */
+let i=0;
+let interval=setInterval(()=>{
+if(i>=riskScore){clearInterval(interval);}
+circle.innerHTML=i+"%";
+circle.style.background=`conic-gradient(#0ea5e9 ${i*3.6}deg,#ddd 0deg)`;
+i++;
+},20);
+
+chart.data.datasets[0].data=[riskScore];
+chart.update();
+}
+
+/* LOGIN SYSTEM */
+function register(){
+let email=regEmail.value;
+let pass=regPass.value;
+
+if(!email||!pass){alert("Fill all fields");return;}
+
+localStorage.setItem("user",JSON.stringify({email,pass}));
+alert("Registered Successfully!");
+registerModal.style.display="none";
+}
+
+function login(){
+let data=JSON.parse(localStorage.getItem("user"));
+
+if(!data){
+alert("No user found, please register");
+return;
+}
+
+if(loginEmail.value===data.email && loginPass.value===data.pass){
+alert("Login Success!");
+loginModal.style.display="none";
+}else{
+alert("Wrong credentials!");
+}
+}
+
+/* MODALS */
+function openLogin(){loginModal.style.display="flex";}
+function openRegister(){registerModal.style.display="flex";}
+
+/* FEATURE MODAL */
+function openModal(t,d){
+modal.style.display="flex";
+modalTitle.innerText=t;
+modalDesc.innerText=d;
+}
+function closeModal(){modal.style.display="none";}
+
+/* CLOSE OUTSIDE */
+window.onclick=function(e){
+if(e.target==modal) closeModal();
+if(e.target==loginModal) loginModal.style.display="none";
+if(e.target==registerModal) registerModal.style.display="none";
+}
+
+/* DOCTOR */
+function bookDoctor(){
+alert("Appointment booking coming soon 🧑‍⚕️");
+}
+
+</script>
+
+</body>
+</html>
